@@ -47,7 +47,7 @@ const Question = require('../models/Question');
 const { Parser } = require('json2csv');
 const ExcelJS = require('exceljs');
 const PDFDocument = require('pdfkit');
-const Test = require('../models/Test');
+const Module = require('../models/Module');
 
 // Get courses assigned to the faculty (grouped by course, with batches array for each course)
 router.get('/courses',protect, authorize('faculty'), async (req, res) => {
@@ -413,7 +413,7 @@ router.post('/tests', protect, authorize('faculty'), async (req, res) => {
     if (!name || !course || !Array.isArray(questions) || questions.length === 0) {
       return res.status(400).json({ message: 'Name, course, and at least one question are required' });
     }
-    const test = new Test({
+    const test = new Module({
       name,
       course,
       questions,
@@ -442,7 +442,7 @@ router.get('/tests', protect, authorize('faculty'), async (req, res) => {
     if (!courseIds.length) return res.json([]);
     // Find all tests for these courses
     const testFilter = { course: { $in: courseIds } };
-    const tests = await Test.find(testFilter)
+    const tests = await Module.find(testFilter)
       .populate('course', 'name code')
       .populate('questions');
     res.json(tests);
@@ -454,7 +454,7 @@ router.get('/tests', protect, authorize('faculty'), async (req, res) => {
 // Get a single test by ID
 router.get('/tests/:id', protect, authorize('faculty'), async (req, res) => {
   try {
-    const test = await Test.findById(req.params.id).populate('course').populate('questions');
+    const test = await Module.findById(req.params.id).populate('course').populate('questions');
     if (!test) return res.status(404).json({ message: 'Test not found' });
     res.json(test);
   } catch (error) {
@@ -469,7 +469,7 @@ router.put('/tests/:id', protect, authorize('faculty'), async (req, res) => {
     const update = { name, questions, date, time, type, batches, metadata, envSettings, updatedAt: Date.now() };
     // Remove undefined fields
     Object.keys(update).forEach(key => update[key] === undefined && delete update[key]);
-    const test = await Test.findByIdAndUpdate(
+    const test = await Module.findByIdAndUpdate(
       req.params.id,
       update,
       { new: true }
@@ -484,7 +484,7 @@ router.put('/tests/:id', protect, authorize('faculty'), async (req, res) => {
 // Delete a test
 router.delete('/tests/:id', protect, authorize('faculty'), async (req, res) => {
   try {
-    const test = await Test.findByIdAndDelete(req.params.id);
+    const test = await Module.findByIdAndDelete(req.params.id);
     if (!test) return res.status(404).json({ message: 'Test not found' });
     res.json({ message: 'Test deleted' });
   } catch (error) {
