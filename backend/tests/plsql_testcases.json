@@ -1,0 +1,154 @@
+[
+  {
+    "questionId": { "$oid" : "6932a6123568599567ae5518" },
+    "input": {
+      "tables": [
+        {
+          "tableName": "EMPLOYEES",
+          "rows": [
+            { "NAME": "Alice", "SALARY": 50000 }
+          ]
+        }
+      ],
+      "variables": [
+        { "dir": "IN", "type": "STRING", "name": "emp_name", "value": "Alice" },
+        { "dir": "IN", "type": "NUMBER", "name": "inc_amt", "value": 5000 }
+      ],
+      "returnValue": null
+    },
+    "output": {
+      "tables": [
+        {
+          "tableName": "EMPLOYEES",
+          "rows": [
+            { "NAME": "Alice", "SALARY": 55000 }
+          ]
+        }
+      ],
+      "variables": [],
+      "dbms_output": [],
+      "returnValue": null
+    },
+    "hidden": false,
+    "createdAt": "2025-12-05T00:00:00.000Z",
+    "updatedAt": "2025-12-05T00:00:00.000Z"
+  },
+
+  {
+    "questionId": { "$oid" : "6932a6123568599567ae551a" },
+    "input": {
+      "tables": [
+        {
+          "tableName": "EMPLOYEES",
+          "rows": [
+            { "NAME": "Bob", "SALARY": 62000 }
+          ]
+        }
+      ],
+      "variables": [
+        { "dir": "IN", "type": "STRING", "name": "emp_name", "value": "Bob" }
+      ],
+      "returnValue": {
+        "type": "NUMBER"
+      }
+    },
+    "output": {
+      "tables": [],
+      "variables": [],
+      "dbms_output": [],
+      "returnValue": { "type": "NUMBER", "value": 62000 }
+    },
+    "hidden": false,
+    "createdAt": "2025-12-05T00:00:00.000Z",
+    "updatedAt": "2025-12-05T00:00:00.000Z"
+  },
+
+  {
+    "questionId": { "$oid" : "6932a6123568599567ae551a" },
+    "input": {
+      "tables": [
+        { "tableName": "EMPLOYEES", "rows": [] },
+        { "tableName": "AUDIT_LOG", "rows": [] }
+      ],
+      "variables": [],
+      "dbms_output": [],
+      "returnValue": null
+    },
+    "output": {
+      "tables": [
+        {
+          "tableName": "AUDIT_LOG",
+          "rows": [
+            { "MESSAGE": "Inserted Charlie" }
+          ]
+        }
+      ],
+      "variables": []
+    },
+    "hidden": false,
+    "createdAt": "2025-12-05T00:00:00.000Z",
+    "updatedAt": "2025-12-05T00:00:00.000Z"
+  },
+
+  {
+    "questionId": { "$oid": "6932a6123568599567ae551b" },
+    "input": {
+      "tables": [
+        {
+          "tableName": "EMPLOYEES",
+          "rows": [
+            { "NAME": "David", "SALARY": 80000 }
+          ]
+        }
+      ],
+      "variables": [],
+      "dbms_output": [],
+      "returnValue": null
+    },
+    "output": {
+      "tables": [],
+      "variables": [],
+      "dbms_output": ["David salary is 80000"],
+      "returnValue": null
+    },
+    "hidden": false,
+    "createdAt": "2025-12-05T00:00:00.000Z",
+    "updatedAt": "2025-12-05T00:00:00.000Z"
+  },
+
+  {
+    "questionId": { "$oid" : "6932a6123568599567ae551c" } ,
+    "input": {
+      "tables": [
+        {
+          "tableName": "EMPLOYEES",
+          "rows": [
+            { "NAME": "Alice", "SALARY": 50000 }
+          ]
+        }
+      ],
+      "variables": [
+        { "dir": "IN", "type": "STRING", "name": "emp_name", "value": "Alice" },
+        { "dir": "IN", "type": "NUMBER", "name": "inc_amt", "value": 5000 },
+        { "dir": "OUT", "type": "NUMBER", "name": "new_salary", "value": null }
+      ],
+      "returnValue": null
+    },
+    "output": {
+      "tables": [
+        {
+          "tableName": "EMPLOYEES",
+          "rows": [
+            { "NAME": "Alice", "SALARY": 55000 }
+          ]
+        }
+      ],
+      "variables": [
+        { "dir": "OUT", "type": "NUMBER", "name": "new_salary", "value": 55000 }
+      ]
+    },
+    "hidden": false,
+    "createdAt": "2025-12-05T00:00:00.000Z",
+    "updatedAt": "2025-12-05T00:00:00.000Z"
+  }
+]
